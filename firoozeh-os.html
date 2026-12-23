@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>فیروزه‌اواس</title>
+<meta name="claude:search" content="یک سیستم‌عامل موبایلی فارسی شبیه‌سازی‌شده در مرورگر با تلفن، پیام‌ها، گالری، دوربین، آب و هوا، مرورگر، تقویم، ماشین‌حساب، یادداشت، ساعت، موسیقی و بازی. Persian web OS phone simulator.">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;500;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light;--bg:#eef5f4;--card:#fff;--ink:#102a33;--mut:#5d767d;--ac:#0b8f8c;--gold:#e8b04b}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1c24;--card:#16303a;--ink:#e6f2f1;--mut:#93adb3;--ac:#2cc4bc}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#06151c;font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);display:flex;justify-content:center}
+#os{width:100%;max-width:420px;height:100%;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:var(--card);border-radius:14px;padding:10px 14px}
+.p{background:var(--ac);color:#fff}
+input,textarea{background:var(--card);border:1px solid #8884;border-radius:12px;padding:10px;width:100%}
+#bar{display:flex;justify-content:space-between;padding:6px 16px;font-size:13px}
+#view{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+#view>*{flex-shrink:0}
+#nav{display:flex;justify-content:space-around;padding:6px}
+#nav button{background:none;flex:1}
+.wall{color:#fff;background-size:cover!important;background-position:center!important}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 6px;margin-top:auto}
+.app{background:none;padding:0;font-size:12px;color:#fff;text-shadow:0 1px 3px #000a}
+.app i{display:grid;place-items:center;font-style:normal;font-size:28px;width:58px;height:58px;margin:0 auto 4px;border-radius:50% 50% 16px 16px;background:#ffffffee;border-bottom:4px solid var(--gold)}
+h2{font-size:22px;font-weight:800}
+.big{font-size:64px;font-weight:300;text-align:center;line-height:1.2}
+.c{background:var(--card);border-radius:16px;padding:12px;color:var(--ink)}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.g3,.g4,.g7{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g7{grid-template-columns:repeat(7,1fr);text-align:center;gap:4px}
+.g3 img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.me{align-self:flex-start;background:var(--ac);color:#fff}
+.them{align-self:flex-end}
+small{color:var(--mut)}
+a{color:var(--ac)}
+#bar{align-items:center;min-height:46px}
+#isl{background:#000;color:#fff;border-radius:30px;width:90px;height:28px;padding:0 10px;overflow:hidden;white-space:nowrap;font-size:13px;transition:width .35s,height .35s}
+#isl.on{width:250px;height:40px}
+@media(prefers-reduced-motion:reduce){#isl{transition:none}}
+.term{background:#000;color:#7dffa0;font:13px monospace;white-space:pre-wrap;text-align:left;padding:10px;border-radius:12px}
+canvas{width:100%;background:#fff;border-radius:12px;touch-action:none}
+#os{position:relative}
+#bar{touch-action:none;cursor:grab}
+#sh{position:absolute;inset:0;z-index:5;background:#6e6e6ef2;color:#eee;padding:14px;overflow:auto;display:none;flex-direction:column;gap:12px;direction:ltr}
+#sh>*{flex-shrink:0}
+#sh.on{display:flex}
+#sh button{color:#eee}
+.qs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 4px;background:#222224;border-radius:26px;padding:16px 8px}
+#sh .qs button{background:none;padding:0;font-size:11px}
+.qs i{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 6px;border-radius:50%;background:#333336;font-style:normal;font-size:24px}
+.qs .act i{background:#0077cc}
+#br{accent-color:#fff;height:44px;direction:ltr}
+.nt{background:#222224;border-radius:18px;padding:12px;direction:rtl}
+#fx{position:absolute;inset:0;z-index:8;pointer-events:none}
+#desk,#task{display:none}
+.dex #os{max-width:none}
+.dex #nav{display:none}
+.dex #desk{display:block;flex:1;position:relative;overflow:hidden;background-size:cover!important}
+.dex #task{display:flex;gap:6px;padding:6px;background:#000c;overflow-x:auto;flex-shrink:0}
+#task button{white-space:nowrap}
+#icons{display:flex;flex-direction:column;flex-wrap:wrap;gap:12px;height:100%;padding:10px;align-content:flex-start}
+#icons .app{width:70px}
+.win{position:absolute;width:min(340px,92%);height:min(440px,90%);min-width:220px;min-height:200px;display:flex;flex-direction:column;background:var(--bg);border-radius:12px;box-shadow:0 8px 30px #0008;overflow:hidden;resize:both}
+.win header{display:flex;justify-content:space-between;align-items:center;background:var(--card);padding:4px 8px;touch-action:none;cursor:move}
+.win header button{padding:4px 10px}
+.win.max{inset:0!important;width:100%!important;height:100%!important}
+.vw{flex:1;min-height:0;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.vw>*{flex-shrink:0}
+</style>
+</head>
+<body>
+<div id="os"><div id="bar"><span id="time"></span><button id="isl" aria-live="polite"></button><span>▮▮▮ 🔋</span></div><main id="view"></main><div id="nav"><button onclick="back()" aria-label="برگشت">▶</button><button onclick="home()" aria-label="خانه">⬤</button><button onclick="lock()" aria-label="قفل">🔒</button></div></div>
+<script>
+const $=s=>document.querySelector(s),V=$('#view'),fa=n=>Number(n).toLocaleString(LOC,{useGrouping:false});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S={theme:'light',wall:0,photos:[],notes:'',calls:[],contacts:[['مامان','09120000000'],['علی','09350000000']],chats:{'علی':[[0,'سلام! سیستم‌عامل جدید مبارک 🎉']]}};
+try{Object.assign(S,JSON.parse(localStorage.getItem('fos')))}catch(e){}
+const LANGS=['fa','en','ar','fr','es','pt','ja','ru','zh','ko','pa'],NAMES=['فارسی','English','العربية','Français','Español','Português','日本語','Русский','中文','한국어','پنجابی (شاہ مکھی)'];
+const LI=Math.max(0,LANGS.indexOf(S.lang)),LOC=LI==10?'pa-Arab-PK':LI?LANGS[LI]:'fa-IR';
+const DICT={};`تلفن|Phone|الهاتف|Téléphone|Teléfono|Telefone|電話|Телефон|电话|전화|فون
+پیام‌ها|Messages|الرسائل|Messages|Mensajes|Mensagens|メッセージ|Сообщения|信息|메시지|سنیہے
+مخاطبین|Contacts|جهات الاتصال|Contacts|Contactos|Contatos|連絡先|Контакты|联系人|연락처|رابطے
+مرورگر|Browser|المتصفح|Navigateur|Navegador|Navegador|ブラウザ|Браузер|浏览器|브라우저|براؤزر
+دوربین|Camera|الكاميرا|Appareil photo|Cámara|Câmera|カメラ|Камера|相机|카메라|کیمرا
+گالری|Gallery|المعرض|Galerie|Galería|Galeria|ギャラリー|Галерея|相册|갤러리|گیلری
+آب و هوا|Weather|الطقس|Météo|Tiempo|Clima|天気|Погода|天气|날씨|موسم
+تقویم|Calendar|التقويم|Calendrier|Calendario|Calendário|カレンダー|Календарь|日历|캘린더|کیلنڈر
+ساعت|Clock|الساعة|Horloge|Reloj|Relógio|時計|Часы|时钟|시계|گھڑی
+ماشین‌حساب|Calculator|الحاسبة|Calculatrice|Calculadora|Calculadora|電卓|Калькулятор|计算器|계산기|کیلکولیٹر
+یادداشت|Notes|الملاحظات|Notes|Notas|Notas|メモ|Заметки|备忘录|메모|نوٹس
+موسیقی|Music|الموسيقى|Musique|Música|Música|音楽|Музыка|音乐|음악|سنگیت
+بازی|Game|لعبة|Jeu|Juego|Jogo|ゲーム|Игра|游戏|게임|کھیڈ
+تنظیمات|Settings|الإعدادات|Réglages|Ajustes|Ajustes|設定|Настройки|设置|설정|سیٹنگاں
+فروشگاه|Store|المتجر|Boutique|Tienda|Loja|ストア|Магазин|商店|스토어|سٹور
+فایل‌ها|Files|الملفات|Fichiers|Archivos|Arquivos|ファイル|Файлы|文件|파일|فائلاں
+ترمینال|Terminal|الطرفية|Terminal|Terminal|Terminal|ターミナル|Терминал|终端|터미널|ٹرمینل
+دکس|DeX|سطح المكتب|Bureau|Escritorio|Desktop|デスクトップ|Рабочий стол|桌面|데스크톱|ڈیسک ٹاپ
+مار|Snake|الثعبان|Serpent|Serpiente|Cobrinha|スネーク|Змейка|贪吃蛇|스네이크|سپ
+نقاشی|Paint|الرسم|Dessin|Pintar|Pintura|お絵かき|Рисование|画图|그림판|تصویرکاری
+تایمر|Timer|المؤقت|Minuteur|Temporizador|Timer|タイマー|Таймер|计时器|타이머|ٹائمر
+پیانو|Piano|البيانو|Piano|Piano|Piano|ピアノ|Пианино|钢琴|피아노|پیانو
+باز کردن قفل|Unlock|فتح القفل|Déverrouiller|Desbloquear|Desbloquear|ロック解除|Разблокировать|解锁|잠금 해제|ان لاک
+تماس|Call|اتصال|Appeler|Llamar|Ligar|発信|Позвонить|呼叫|통화|کال
+قطع تماس|End call|إنهاء المكالمة|Raccrocher|Colgar|Desligar|通話終了|Завершить|挂断|통화 종료|کال بند
+ارسال|Send|إرسال|Envoyer|Enviar|Enviar|送信|Отправить|发送|보내기|بھیجو
+پیام|Message|رسالة|Message|Mensaje|Mensagem|メッセージ|Сообщение|信息|메시지|سنیہا
+جستجو یا آدرس|Search or address|بحث أو عنوان|Recherche ou adresse|Buscar o dirección|Pesquisa ou endereço|検索またはURL|Поиск или адрес|搜索或网址|검색 또는 주소|کھوج یا پتہ
+برو|Go|انتقال|OK|Ir|Ir|移動|Перейти|前往|이동|جاؤ
+نصب|Install|تثبيت|Installer|Instalar|Instalar|インストール|Установить|安装|설치|انسٹال
+حذف|Delete|حذف|Supprimer|Eliminar|Excluir|削除|Удалить|删除|삭제|مٹاؤ
+افزودن مخاطب|Add contact|إضافة جهة اتصال|Ajouter un contact|Añadir contacto|Adicionar contato|連絡先を追加|Добавить контакт|添加联系人|연락처 추가|رابطہ جوڑو
+نام|Name|الاسم|Nom|Nombre|Nome|名前|Имя|姓名|이름|ناں
+شماره|Number|الرقم|Numéro|Número|Número|番号|Номер|号码|번호|نمبر
+قبلی|Previous|السابق|Précédent|Anterior|Anterior|前へ|Назад|上一个|이전|پچھلا
+بعدی|Next|التالي|Suivant|Siguiente|Próximo|次へ|Далее|下一个|다음|اگلا
+خورشیدی|Solar Hijri|هجري شمسي|Persan|Persa|Persa|イラン暦|Иранский|波斯历|페르시아력|فارسی
+میلادی|Gregorian|ميلادي|Grégorien|Gregoriano|Gregoriano|西暦|Григорианский|公历|그레고리력|عیسوی
+قمری|Lunar Hijri|هجري قمري|Hégirien|Islámico|Islâmico|イスラム暦|Исламский|伊斯兰历|이슬람력|اسلامی
+امروز|Today|اليوم|Aujourd'hui|Hoy|Hoje|今日|Сегодня|今天|오늘|اج
+بازی دوباره|Play again|العب مجددًا|Rejouer|Jugar otra vez|Jogar de novo|もう一度|Ещё раз|再玩一次|다시 하기|فیر کھیڈو
+حالت روشن / تاریک|Light / dark mode|الوضع الفاتح / الداكن|Mode clair / sombre|Modo claro / oscuro|Modo claro / escuro|ライト／ダーク|Светлая / тёмная тема|浅色/深色|라이트/다크 모드|ہلکا / گوڑھا
+تغییر پس‌زمینه|Change wallpaper|تغيير الخلفية|Changer le fond|Cambiar fondo|Mudar papel de parede|壁紙を変更|Сменить обои|更换壁纸|배경화면 변경|وال پیپر بدلو
+بازنشانی کارخانه|Factory reset|إعادة ضبط المصنع|Réinitialiser|Restablecer|Redefinir|初期化|Сброс настроек|恢复出厂设置|초기화|ری سیٹ
+خروج از دکس|Exit desktop|الخروج|Quitter le bureau|Salir|Sair|終了|Выйти|退出桌面|나가기|باہر جاؤ`.split('\n').forEach(r=>{const[k,...v]=r.split('|');DICT[k]=[k,...v]});
+'Mobile data:داده همراه,Wi-Fi:وای‌فای,Bluetooth:بلوتوث,Do Not Disturb:مزاحم نشوید,Flashlight:چراغ‌قوه,Auto-rotate:چرخش خودکار,Battery Saver:صرفه‌جویی باتری,Airplane mode:حالت هواپیما,Night Light:نور شب,Screen record:ضبط صفحه,Quick Share:اشتراک سریع,Device controls:کنترل دستگاه'.split(',').forEach(r=>{const[k,f]=r.split(':');DICT[k]=[f,k,...(DICT[f]||[]).slice(2)]});
+function tr(k){return DICT[k]?.[LI]||(LI&&DICT[k]?.[1])||k}
+document.documentElement.lang=LANGS[LI];document.documentElement.dir=LI==0||LI==2||LI==10?'rtl':'ltr';
+function trText(t){const m=t.match(/^([^\p{L}]*)(.*?)([^\p{L}]*)$/su);return m&&DICT[m[2]]?m[1]+tr(m[2])+m[3]:t}
+function trNode(n){if(n.nodeType==3){if(n.parentElement?.closest('script,style,textarea,.term,.me,.them'))return;const t=trText(n.data);if(t!=n.data)n.data=t}else if(n.nodeType==1){if(n.placeholder)n.placeholder=trText(n.placeholder);n.childNodes.forEach(trNode)}}
+new MutationObserver(l=>l.forEach(m=>m.type=='characterData'?trNode(m.target):m.addedNodes.forEach(trNode))).observe(document.body,{childList:true,subtree:true,characterData:true});
+const save=()=>{try{localStorage.setItem('fos',JSON.stringify(S))}catch(e){toast('حافظه پر است')}};
+const walls=['linear-gradient(160deg,#0b8f8c,#123a6b)','linear-gradient(160deg,#7a2f6b,#e8854b)','linear-gradient(160deg,#06151c,#2b5d4f)'];
+let timers=[],stack=[],ac;
+function toast(t){const d=document.createElement('div');d.className='c';d.textContent=t;d.style.cssText='position:fixed;top:40px;box-shadow:0 4px 20px #0006;z-index:9';document.body.append(d);setTimeout(()=>d.remove(),2500)}
+function show(fn,wall){timers.forEach(clearInterval);timers=[];V.onclick=null;V.innerHTML='';V.scrollTop=0;const os=$('#os');os.className=wall?'wall':'';os.style.background=wall?(typeof S.wall=='string'?`url(${S.wall}) center/cover`:walls[S.wall]):'';fn()}
+function go(fn){stack.push(fn);show(fn)}
+function back(){stack.pop();const f=stack.at(-1);f?show(f):home()}
+function home(){stack=[];show(()=>{V.innerHTML=`<div class="big">${clock()}</div><div style="text-align:center">${new Date().toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long'})}</div><div id="grid">${apps.map((a,i)=>`<button class="app" onclick="go(apps[${i}][2])"><i>${a[0]}</i>${a[1]}</button>`).join('')}</div>`},1)}
+function lock(){stack=[];show(()=>{V.innerHTML=`<div class="big" style="margin-top:30%">${clock()}</div><button class="p" style="margin-top:auto" onclick="home()">باز کردن قفل</button>`},1)}
+const clock=()=>new Date().toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'});
+const page=(t,h)=>V.innerHTML=`<h2>${t}</h2>${h}`;
+function phone(n=''){page('تلفن',`<input id="num" dir="ltr" inputmode="tel" value="${esc(n)}" placeholder="شماره"><div class="g3" dir="ltr">${[...'123456789*0#'].map(k=>`<button onclick="num.value+='${k}'">${k}</button>`).join('')}</div><button class="p" id="call">📞 تماس</button><small>تماس‌ها نمایشی هستند.</small>${S.calls.map(c=>`<div class="c" dir="ltr">${esc(c)}</div>`).join('')}`);$('#call').onclick=()=>{const v=$('#num').value;if(!v)return;S.calls=[v,...S.calls].slice(0,5);save();go(()=>calling(v))}}
+function calling(v){let s=0;page('در حال تماس',`<div class="big">👤</div><h2 dir="ltr" style="text-align:center">${esc(v)}</h2><div id="d" style="text-align:center">…</div><button style="background:#c43c3c;color:#fff" onclick="back()">قطع تماس</button>`);timers.push(setInterval(()=>$('#d').textContent=fa(++s)+' ثانیه',1000))}
+function contacts(){page('مخاطبین',S.contacts.map((c,i)=>`<div class="c row"><span>${esc(c[0])}<br><small dir="ltr">${esc(c[1])}</small></span><span><button data-c="${i}">📞</button> <button data-m="${i}">💬</button></span></div>`).join('')+`<input id="n" placeholder="نام"><input id="t" dir="ltr" placeholder="شماره"><button class="p" id="add">افزودن مخاطب</button>`);V.onclick=e=>{const d=e.target.dataset;if(d.c)go(()=>phone(S.contacts[d.c][1]));if(d.m)go(()=>chat(S.contacts[d.m][0]))};$('#add').onclick=()=>{if(n.value&&t.value){S.contacts.push([n.value,t.value]);save();show(contacts)}}}
+function messages(){const names=[...new Set([...Object.keys(S.chats),...S.contacts.map(c=>c[0])])];page('پیام‌ها',names.map((k,i)=>`<button class="c" data-i="${i}" style="text-align:right"><b>${esc(k)}</b><br><small>${esc(S.chats[k]?.at(-1)?.[1]||'گفتگوی جدید')}</small></button>`).join(''));V.onclick=e=>{const b=e.target.closest('[data-i]');if(b)go(()=>chat(names[b.dataset.i]))}}
+function chat(k){const m=S.chats[k]||=[];page(esc(k),m.map(x=>`<div class="c ${x[0]?'me':'them'}">${esc(x[1])}</div>`).join('')+`<div class="row"><input id="msg" placeholder="پیام"><button class="p" id="send">ارسال</button></div>`);V.scrollTop=1e6;$('#send').onclick=()=>{const v=$('#msg').value.trim();if(!v)return;m.push([1,v]);save();show(()=>chat(k));setTimeout(()=>{m.push([0,['باشه 👍','چه خوب!','بعداً بهت زنگ می‌زنم','😄'][m.length%4]]);save();const cur=stack.at(-1);if($('#send')&&V.querySelector('h2').textContent==k)show(cur);else toast('پیام جدید از '+k)},1200)}}
+function addPhoto(file,then){const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),r=Math.min(1,700/Math.max(img.width,img.height));c.width=img.width*r;c.height=img.height*r;c.getContext('2d').drawImage(img,0,0,c.width,c.height);S.photos.unshift(c.toDataURL('image/jpeg',.7));save();URL.revokeObjectURL(img.src);then()};img.src=URL.createObjectURL(file)}
+function art(i){const c=document.createElement('canvas');c.width=c.height=300;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,300),p=[['#f6c177','#7a2f6b'],['#8fd3f4','#0b8f8c'],['#123a6b','#06151c']][i];g.addColorStop(0,p[0]);g.addColorStop(1,p[1]);x.fillStyle=g;x.fillRect(0,0,300,300);x.fillStyle='#fff8';x.beginPath();x.arc(210,80,35,0,7);x.fill();x.fillStyle='#0006';x.beginPath();x.moveTo(0,300);x.lineTo(100,150);x.lineTo(170,240);x.lineTo(230,180);x.lineTo(300,300);x.fill();return c.toDataURL()}
+function gallery(){const all=[...S.photos,art(0),art(1),art(2)];page('گالری',`<div class="g3">${all.map((p,i)=>`<img src="${p}" data-i="${i}" alt="عکس">`).join('')}</div>`);V.onclick=e=>{const i=e.target.dataset.i;if(i)go(()=>{page('عکس',`<img src="${all[i]}" style="width:100%;border-radius:16px" alt="عکس"><button class="p" id="w">تنظیم به عنوان پس‌زمینه</button>${i<S.photos.length?'<button id="x">حذف</button>':''}`);$('#w').onclick=()=>{S.wall=all[i];save();toast('پس‌زمینه عوض شد')};if($('#x'))$('#x').onclick=()=>{S.photos.splice(i,1);save();back()}})}}
+function camera(){page('دوربین',`<div class="big">📷</div><input type="file" accept="image/*" capture="environment" id="f"><small>عکس بگیرید یا انتخاب کنید؛ در گالری ذخیره می‌شود.</small>`);$('#f').onchange=e=>e.target.files[0]&&addPhoto(e.target.files[0],()=>toast('در گالری ذخیره شد'))}
+function weather(){const C={تهران:[7,'⛅'],مشهد:[5,'☁️'],اصفهان:[10,'☀️'],شیراز:[14,'☀️'],تبریز:[0,'❄️'],اهواز:[19,'🌤️'],رشت:[11,'🌧️']};const draw=n=>{const[t,i]=C[n];page('آب و هوا',`<div class="g4">${Object.keys(C).map(k=>`<button class="${k==n?'p':''}" data-k="${k}">${k}</button>`).join('')}</div><div class="c" style="text-align:center"><div class="big">${i} ${fa(t)}°</div>${n}</div>${['فردا','پس‌فردا','سه روز بعد'].map((d,j)=>`<div class="c row"><span>${d}</span><span>${i} ${fa(t+[1,-2,0][j])}°</span></div>`).join('')}<small>داده‌ها نمونه هستند، نه پیش‌بینی واقعی.</small>`)};draw('تهران');V.onclick=e=>e.target.dataset.k&&draw(e.target.dataset.k)}
+function browser(){page('مرورگر',`<div class="row"><input id="q" placeholder="جستجو یا آدرس"><button class="p" id="s">برو</button></div><div id="r" class="c">عبارت را بنویسید. سایت‌ها در مرورگر دستگاه شما باز می‌شوند.</div>`);$('#s').onclick=()=>{const v=$('#q').value.trim();if(!v)return;const u=/^[^\s]+\.[a-z]{2,}/i.test(v)?'https://'+v.replace(/^https?:\/\//,''):'https://www.google.com/search?q='+encodeURIComponent(v);$('#r').innerHTML=`<a target="_blank" rel="noopener" href="${esc(u)}">باز کردن «${esc(v)}»</a>`}}
+function calendar(){const part=d=>{const p=new Intl.DateTimeFormat('en-US-u-ca-persian',{day:'numeric'}).formatToParts(d);return +p.find(x=>x.type=='day').value};const now=new Date(),today=part(now);let d=new Date(now);d.setHours(12);d.setDate(d.getDate()-today+1);let h=Array.from({length:7},(_,i)=>new Date(2026,0,3+i).toLocaleDateString(LOC,{weekday:'narrow'})).map(x=>`<b>${x}</b>`).join('')+'<span></span>'.repeat((d.getDay()+1)%7),n=1;do{h+=`<span class="${n==today?'c p':''}" style="padding:6px 0">${fa(n)}</span>`;d.setDate(d.getDate()+1);n++}while(part(d)!=1);page(now.toLocaleDateString(LOC,{month:'long',year:'numeric'}),`<div class="c g7">${h}</div>`)}
+function calc(){page('ماشین‌حساب',`<div class="c big" id="o" dir="ltr">0</div><div class="g4" dir="ltr">${[...'789÷456×123−C0.+='].map(k=>`<button class="${k=='='?'p':''}">${k}</button>`).join('')}</div>`);let e='';V.onclick=v=>{const k=v.target.textContent;if(v.target.tagName!='BUTTON')return;if(k=='C')e='';else if(k=='='){const t=e.match(/\d*\.?\d+|[÷×−+]/g)||[],s=[];let op='+';for(const x of t){if(isNaN(x)){op=x;continue}let a=+x;if(op=='×')s.push(s.pop()*a);else if(op=='÷')s.push(s.pop()/a);else s.push(op=='−'?-a:a)}e=String(+s.reduce((a,b)=>a+b,0).toFixed(8)).replace('-','−')}else e+=k;$('#o').textContent=e||'0'}}
+function notes(){page('یادداشت',`<textarea id="a" rows="14" placeholder="بنویسید…">${esc(S.notes)}</textarea><small>خودکار ذخیره می‌شود.</small>`);$('#a').oninput=e=>{S.notes=e.target.value;save()}}
+function watch(){page('ساعت',`<div class="big" id="sw">${fa(0)}</div><button class="p" id="go">شروع / توقف کرنومتر</button><button onclick="show(watch)">صفر کردن</button>`);let t=0,on=false;$('#go').onclick=()=>on=!on;timers.push(setInterval(()=>{if(on)$('#sw').textContent=(++t/10).toLocaleString(LOC,{minimumFractionDigits:1})},100))}
+function music(){page('موسیقی',`<div class="big">🎵</div>${['آرام','شاد'].map((n,i)=>`<button class="c" data-s="${i}">▶ ملودی ${n}</button>`).join('')}`);V.onclick=e=>{const s=e.target.dataset.s;if(!s)return;ac?.close();ac=new AudioContext();[[262,330,392,330,294,349,440,392],[523,587,659,784,659,784,880,784]][s].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*(s==1?.25:.5);o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.45);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.5)})}}
+function game(){let b=Array(9).fill(''),end=false;const W=['012','345','678','036','147','258','048','246'],win=p=>W.some(l=>[...l].every(i=>b[i]==p));const draw=m=>page('دوز',`<div class="g3" dir="ltr">${b.map((v,i)=>`<button data-i="${i}" style="height:90px;font-size:36px">${v}</button>`).join('')}</div><div class="c">${m||'نوبت شما (✕)'}</div><button class="p" onclick="show(game)">بازی دوباره</button>`);draw();V.onclick=e=>{const i=e.target.dataset.i;if(!i||b[i]||end)return;b[i]='✕';let m='';if(win('✕'))m='بردی! 🎉';else{const free=b.map((v,j)=>v?-1:j).filter(j=>j>=0),find=p=>free.find(j=>{b[j]=p;const r=win(p);b[j]='';return r});if(free.length){b[find('◯')??find('✕')??(b[4]?free[Math.random()*free.length|0]:4)]='◯';if(win('◯'))m='باختی!'}if(!m&&b.every(Boolean))m='مساوی'}end=!!m;draw(m)}}
+function settings(){page('تنظیمات',`<button class="c" id="th">🌓 حالت روشن / تاریک</button><button class="c" id="wp">🖼️ تغییر پس‌زمینه</button><button class="c" id="rs">♻️ بازنشانی کارخانه</button><div class="c">فیروزه‌اواس نسخه ۱٫۰</div>`);$('#th').onclick=()=>{S.theme=S.theme=='dark'?'light':'dark';document.documentElement.dataset.theme=S.theme;save()};$('#wp').onclick=()=>{S.wall=typeof S.wall=='string'?0:(S.wall+1)%3;save();home()};let sure=0;$('#rs').onclick=e=>{if(!sure++){e.target.textContent='برای پاک شدن همه‌چیز دوباره بزنید';return}try{localStorage.removeItem('fos')}catch(x){}location.reload()}}
+const apps=[['📞','تلفن',()=>phone()],['💬','پیام‌ها',messages],['👥','مخاطبین',contacts],['🌐','مرورگر',browser],['📷','دوربین',camera],['🖼️','گالری',gallery],['⛅','آب و هوا',weather],['📅','تقویم',calendar],['⏱️','ساعت',watch],['🧮','ماشین‌حساب',calc],['📝','یادداشت',notes],['🎵','موسیقی',music],['🎮','بازی',game],['⚙️','تنظیمات',settings]];
+document.documentElement.dataset.theme=S.theme;
+const tick=()=>$('#time').textContent=clock();tick();setInterval(tick,5000);
+
+/* صدا */
+let au;
+function beep(f,d=.08,v=.15,w=0){if(S.mute)return;au||=new AudioContext();au.resume();const o=au.createOscillator(),g=au.createGain(),t=au.currentTime+w;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(au.destination);o.start(t);o.stop(t+d)}
+const chime=()=>[523,659,784,1047].forEach((f,i)=>beep(f,.4,.15,i*.12));
+/* جزیره پویا */
+let islT,live=0;
+function isl(t,ms){const e=$('#isl');clearTimeout(islT);e.textContent=t||'';e.className=t?'on':'';if(ms)islT=setTimeout(()=>isl(),ms)}
+$('#isl').onclick=()=>isl('🐧 '+clock()+'  |  '+(S.mute?'🔇':'🔊'),2500);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.textContent;if(k.includes(tr('باز کردن قفل')))return chime();if(b.dataset.s!=null)return isl('🎵 ملودی در حال پخش',4500);beep(/^\d$/.test(k)?500+k*60:600,.05,.07)},true);
+toast=t=>{isl('🔔 '+t,2500);beep(880,.15);beep(1175,.2,.15,.12)};
+const show0=show;show=(f,w)=>{if(live){live=0;isl()}show0(f,w)};
+const call0=calling;calling=v=>{call0(v);live=1;isl('📞 در حال تماس '+v);const r=()=>{beep(440,.8);beep(480,.8)};r();timers.push(setInterval(r,2500))};
+/* فایل‌سیستم لینوکسی */
+S.fs||={'/':null,'/etc':null,'/etc/os-release':'NAME="FiroozehOS"\nID_LIKE=linux','/home':null,'/home/user':null,'/home/user/Documents':null,'/home/user/readme.txt':'به فیروزه‌اواس خوش آمدید'};
+const has=p=>Object.hasOwn(S.fs,p),isDir=p=>has(p)&&S.fs[p]===null,parent=p=>p.slice(0,p.lastIndexOf('/'))||'/',ls=d=>Object.keys(S.fs).filter(p=>p!='/'&&parent(p)==d),base=p=>p.split('/').pop();
+let cwd='/home/user',log='FiroozehOS terminal. type help\n';
+function path(p='~'){const a=[];for(const x of (p.startsWith('/')?p:p.startsWith('~')?'/home/user'+p.slice(1):cwd+'/'+p).split('/')){if(x=='..')a.pop();else if(x&&x!='.')a.push(x)}return '/'+a.join('/')}
+const rm=p=>{if(p!='/')Object.keys(S.fs).forEach(k=>{if(k==p||k.startsWith(p+'/'))delete S.fs[k]})};
+function files(d='/home/user'){if(!isDir(d))d='/';page('فایل‌ها',`<div class="c" dir="ltr">${esc(d)}</div>${d!='/'?'<button data-o="..">⬆️ پوشه بالا</button>':''}${ls(d).map(p=>`<div class="c row"><span data-o="${esc(p)}">${isDir(p)?'📁':'📄'} ${esc(base(p))}</span><button data-x="${esc(p)}">🗑️</button></div>`).join('')}<input id="nm" placeholder="نام جدید"><div class="row"><button id="nd">پوشه جدید</button><button id="nf">فایل جدید</button></div>`);const mk=v=>{const n=$('#nm').value.trim();if(!n||n.includes('/')||n=='.'||n=='..'||has((d=='/'?'':d)+'/'+n))return toast('نام معتبر و تازه بنویسید');S.fs[(d=='/'?'':d)+'/'+n]=v;save();files(d)};$('#nd').onclick=()=>mk(null);$('#nf').onclick=()=>mk('');V.onclick=e=>{const x=e.target.dataset.x,o=e.target.dataset.o;if(x){rm(x);save();files(d)}else if(o){if(o=='..')files(parent(d));else if(isDir(o))files(o);else go(()=>{page(esc(base(o)),`<textarea id="ed" rows="12">${esc(S.fs[o]||'')}</textarea><small>خودکار ذخیره می‌شود.</small>`);$('#ed').oninput=ev=>{S.fs[o]=ev.target.value;save()}})}}}
+function run(line){const[c,...a]=line.trim().split(/\s+/),p=path(a[0]),free=()=>a[0]&&!has(p)&&isDir(parent(p));if(!c)return'';if(c=='help')return'ls cd pwd cat mkdir touch rm echo whoami uname date neofetch clear';if(c=='pwd')return cwd;if(c=='ls'){const d=a[0]?p:cwd;return isDir(d)?ls(d).map(k=>base(k)+(isDir(k)?'/':'')).join('  '):'ls: not a directory'}if(c=='cd'){if(!isDir(p))return'cd: no such directory';cwd=p;return''}if(c=='cat')return has(p)&&!isDir(p)?S.fs[p]:'cat: no such file';if(c=='mkdir'||c=='touch'){if(!free())return c+': cannot create';S.fs[p]=c=='mkdir'?null:'';return''}if(c=='rm'){if(!a[0]||!has(p)||p=='/')return'rm: cannot remove';rm(p);return''}if(c=='echo'){const[t,f]=a.join(' ').split('>');if(f===undefined)return t;const q=path(f.trim());if(!f.trim()||isDir(q)||!isDir(parent(q)))return'echo: cannot write';S.fs[q]=t.trim();return''}if(c=='whoami')return'user';if(c=='uname')return'Linux firoozeh (web simulation)';if(c=='date')return new Date().toString();if(c=='neofetch')return' 🐧 user@firoozeh\n OS: FiroozehOS 2.0\n Kernel: simulated Linux\n Shell: fsh';return c+': command not found'}
+function term(){page('ترمینال',`<div class="term" dir="ltr" id="out"></div><input id="cmd" dir="ltr" autocapitalize="off" autocomplete="off" placeholder="help"><button class="p" id="ok">اجرا</button>`);const out=()=>{$('#out').textContent=log;V.scrollTop=1e6};const exec=()=>{const l=$('#cmd').value;$('#cmd').value='';if(l.trim()=='clear')log='';else log+=cwd+'$ '+l+'\n'+run(l)+'\n';save();out()};$('#ok').onclick=exec;$('#cmd').onkeydown=e=>e.key=='Enter'&&exec();out()}
+/* برنامه‌های فروشگاه */
+function snake(){page('مار',`<canvas id="cv" width="300" height="300"></canvas><div class="g3" dir="ltr"><span></span><button data-d="0,-1">▲</button><span></span><button data-d="-1,0">◀</button><button data-d="0,1">▼</button><button data-d="1,0">▶</button></div>`);const x=$('#cv').getContext('2d');let s=[[7,7]],d=[1,0],moved=d,f=[11,7];V.onclick=e=>{const v=e.target.dataset.d?.split(',').map(Number);if(v&&(v[0]+moved[0]||v[1]+moved[1]))d=v};const t=setInterval(()=>{moved=d;const h=[(s[0][0]+d[0]+15)%15,(s[0][1]+d[1]+15)%15];if(s.some(p=>p+''==h+'')){clearInterval(t);return toast('باختی! امتیاز '+fa(s.length-1))}s.unshift(h);if(h+''==f+''){beep(900);do f=[Math.random()*15|0,Math.random()*15|0];while(s.some(p=>p+''==f+''))}else s.pop();x.clearRect(0,0,300,300);x.fillStyle='#c43c3c';x.fillRect(f[0]*20,f[1]*20,19,19);x.fillStyle='#0b8f8c';s.forEach(p=>x.fillRect(p[0]*20,p[1]*20,19,19))},220);timers.push(t)}
+function paint(){page('نقاشی',`<canvas id="cv" width="300" height="360"></canvas><input type="color" id="col" value="#0b8f8c" style="height:44px"><button class="p" id="sv">ذخیره در گالری</button>`);const c=$('#cv'),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,300,360);x.lineWidth=5;x.lineCap='round';let l;const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*300/r.width,(e.clientY-r.top)*360/r.height]};c.onpointerdown=e=>{l=pt(e);c.setPointerCapture(e.pointerId)};c.onpointerup=()=>l=null;c.onpointermove=e=>{if(!l)return;const n=pt(e);x.strokeStyle=$('#col').value;x.beginPath();x.moveTo(...l);x.lineTo(...n);x.stroke();l=n};$('#sv').onclick=()=>{S.photos.unshift(c.toDataURL('image/jpeg',.8));save();toast('ذخیره شد')}}
+let cd;
+function timer(){page('تایمر',`<input id="mn" type="number" min="1" value="1" placeholder="دقیقه"><button class="p" id="st">شروع</button><button id="sp">توقف</button>`);$('#st').onclick=()=>{clearInterval(cd);const end=Date.now()+Math.max(1,+$('#mn').value||1)*60000;const f=()=>{const s=Math.max(0,Math.round((end-Date.now())/1000));if(!s){clearInterval(cd);toast('تایمر تمام شد');chime()}else isl('⏳ '+fa(s/60|0)+':'+fa(s%60).padStart(2,'۰'))};f();cd=setInterval(f,1000)};$('#sp').onclick=()=>{clearInterval(cd);isl()}}
+function piano(){page('پیانو',`<div class="g4" dir="ltr">${['دو','ر','می','فا','سل','لا','سی','دو'].map((n,i)=>`<button data-n="${i}" style="height:160px">${n}</button>`).join('')}</div>`);V.onclick=e=>{const i=e.target.dataset.n;if(i)beep([262,294,330,349,392,440,494,523][i],.7,.25)}}
+const shop={snake:['🐍','مار',snake],paint:['🎨','نقاشی',paint],timer:['⏳','تایمر',timer],piano:['🎹','پیانو',piano]};
+S.inst||=[];
+function store(){page('فروشگاه برنامه',Object.entries(shop).map(([k,a])=>`<div class="c row"><span>${a[0]} ${a[1]}</span><button class="${S.inst.includes(k)?'':'p'}" data-k="${k}">${S.inst.includes(k)?'حذف':'نصب'}</button></div>`).join(''));V.onclick=e=>{const k=e.target.dataset.k;if(!k)return;if(S.inst.includes(k)){S.inst=S.inst.filter(x=>x!=k);apps.splice(apps.indexOf(shop[k]),1);if(k=='timer'){clearInterval(cd);isl()}}else{S.inst.push(k);apps.push(shop[k]);toast(shop[k][1]+' نصب شد')}save();store()}}
+apps.find(a=>a[1]=='تنظیمات')[2]=function prefs(){settings();const b=document.createElement('button');b.className='c';b.textContent=S.mute?'🔇 صدا: خاموش':'🔊 صدا: روشن';b.onclick=()=>{S.mute=!S.mute;save();show(apps.find(a=>a[1]=='تنظیمات')[2])};V.append(b)};
+apps.push(['🛍️','فروشگاه',store],['📁','فایل‌ها',()=>files()],['🐧','ترمینال',term],...S.inst.filter(k=>shop[k]).map(k=>shop[k]));
+/* نوار اعلانات */
+const sh=document.createElement('div'),fx=document.createElement('div');sh.id='sh';fx.id='fx';$('#os').append(sh,fx);
+S.q||={data:true};S.br||=100;let notes_=[],bat=26,rec;
+navigator.getBattery?.().then(b=>{const f=()=>bat=Math.round(b.level*100);f();b.onlevelchange=f});
+const tiles=[['data','⇅','Mobile data'],['wifi','📶','Wi-Fi'],['bt','ᛒ','Bluetooth'],['dnd','⊖','Do Not Disturb'],['torch','🔦','Flashlight'],['rot','🔄','Auto-rotate'],['save','🔋','Battery Saver'],['air','✈️','Airplane mode'],['night','🌙','Night Light'],['rec','⏺','Screen record'],['share','📤','Quick Share'],['ctl','🏠','Device controls']];
+function apply(){$('#os').style.filter=`brightness(${S.br*(S.q.save?.8:1)/100})`;fx.style.background=S.q.torch?'#fff':S.q.night?'#ff8a0030':'';fx.style.opacity=S.q.torch?.85:1}
+function shade(){sh.className='on';sh.innerHTML=`<div class="row"><span style="font-size:48px">${new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</span><span>${S.q.air?'✈️':'IR-MCI ▮▮▮  Irancell LTE'}</span></div><div class="row"><span>${new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</span><span>🔋 ${bat}%</span></div><div class="qs">${tiles.map(t=>`<button data-q="${t[0]}" aria-pressed="${!!S.q[t[0]]}" class="${S.q[t[0]]?'act':''}"><i>${t[1]}</i>${t[2]}</button>`).join('')}</div><input type="range" id="br" min="35" max="100" value="${S.br}" aria-label="Brightness">${notes_.map(n=>`<div class="nt">🔔 ${esc(n)}</div>`).join('')}<div class="row" style="margin-top:auto"><button style="background:#222" data-a="clear">Clear all</button><button style="background:#222" data-a="set" aria-label="Settings">⚙️</button><button style="background:#222" data-a="close">▲ Close</button></div>`;$('#br').oninput=e=>{S.br=+e.target.value;apply();save()}}
+const close_=()=>sh.className='';
+sh.onclick=e=>{const b=e.target.closest('button');if(!b)return;const{q,a}=b.dataset;if(a){if(a=='clear'){notes_=[];return shade()}close_();if(a=='set')go(apps.find(x=>x[1]=='تنظیمات')[2]);return}if(q=='share'){navigator.share?.({title:'FiroozehOS',text:'فیروزه‌اواس'}).catch(()=>{});return}if(q=='ctl')return;S.q[q]=!S.q[q];if(q=='air'&&S.q.air)S.q.data=S.q.wifi=S.q.bt=false;if(q=='rec'){clearInterval(rec);let s=0;if(S.q.rec)rec=setInterval(()=>isl('🔴 ضبط نمایشی '+fa(++s)),1000);else isl()}save();apply();shade()};
+S.q.rec=false;S.q.torch=false;apply();
+let y0=null;$('#bar').onpointerdown=e=>{if(e.target.id!='isl')y0=e.clientY};$('#bar').onpointerup=e=>{if(y0!==null&&e.target.id!='isl')shade();y0=null};
+sh.onpointerdown=e=>{y0=e.target.closest('input,button')?null:e.clientY};sh.onpointerup=e=>{if(y0!==null&&y0-e.clientY>60)close_();y0=null};
+const toast0=toast;toast=t=>{notes_=[t,...notes_].slice(0,6);if(!S.q.dnd)toast0(t)};
+const beep0=beep;beep=(...a)=>{if(!S.q.dnd)beep0(...a)};
+const call1=calling;calling=v=>{if(!S.q.air)return call1(v);page('تماس ممکن نیست','<div class="c">حالت هواپیما روشن است. از نوار اعلانات خاموشش کنید.</div>')};
+
+/* مرورگر: کروم و فایرفاکس */
+apps.find(a=>a[1]=='مرورگر')[2]=function web(){page('مرورگر',`<input id="q" placeholder="جستجو یا آدرس"><button class="p" id="s">برو</button><div id="r" class="c">بعد از «برو»، مرورگر را انتخاب کنید.</div>`);$('#s').onclick=()=>{const v=$('#q').value.trim();if(!v)return;const u=new URL(/^[^\s]+\.[a-z]{2,}/i.test(v)?'https://'+v.replace(/^https?:\/\//i,''):'https://www.google.com/search?q='+encodeURIComponent(v)).href,rest=u.slice(8),ua=navigator.userAgent,and=/Android/i.test(ua),ios=/iPhone|iPad/i.test(ua),intent=p=>`intent://${rest.replace(/#.*/,'')}#Intent;scheme=https;package=${p};end`;const l=(h,t)=>`<p><a target="_blank" rel="noopener" href="${esc(h)}">${t}</a></p>`;$('#r').innerHTML=(and?l(intent('com.android.chrome'),'باز کردن در Chrome')+l(intent('org.mozilla.firefox'),'باز کردن در Firefox'):ios?l('googlechromes://'+rest,'باز کردن در Chrome')+l('firefox://open-url?url='+encodeURIComponent(u),'باز کردن در Firefox'):'')+l(u,'باز کردن در مرورگر پیش‌فرض')}};
+/* تماس و پیام هوشمند */
+const sampleP=window.claude?.use?window.claude.use('sample'):Promise.resolve(null);
+async function ai(name,hist,mode){const s=await sampleP;if(!s)return'⚠️ هوش مصنوعی در این نما در دسترس نیست.';try{return(await s(`تو در یک گوشی شبیه‌سازی‌شده نقش مخاطبی به نام «${name}» را در ${mode} بازی می‌کنی. به زبان ${NAMES[LI]} محاوره‌ای و کوتاه (حداکثر دو جمله) جواب بده. اگر جدی پرسیدند، بگو هوش مصنوعی هستی.\n`+hist.slice(-12).map(x=>(x[0]?'کاربر: ':name+': ')+x[1]).join('\n')+`\n${name}:`,{cache:false})).text}catch(e){return'⚠️ جواب دریافت نشد. کمی بعد دوباره امتحان کنید.'}}
+const note='<small>طرف مقابل هوش مصنوعی است، نه شخص واقعی.</small>';
+chat=function(k){const m=S.chats[k]||=[];page(esc(k),note+m.map(x=>`<div class="c ${x[0]?'me':'them'}">${esc(x[1])}</div>`).join('')+`<div class="row"><input id="msg" placeholder="پیام"><button class="p" id="send">ارسال</button></div>`);V.scrollTop=1e6;const send=async()=>{const v=$('#msg').value.trim();if(!v)return;m.push([1,v]);save();show(()=>chat(k));const t=await ai(k,m,'پیامک');m.push([0,t]);save();if($('#send')&&V.querySelector('h2').textContent==k)show(()=>chat(k));else toast('پیام جدید از '+k)};$('#send').onclick=send;$('#msg').onkeydown=e=>e.key=='Enter'&&send()};
+const hush=()=>window.speechSynthesis?.cancel();
+const show1=show;show=(f,w)=>{hush();show1(f,w)};
+function speak(t){const y=window.speechSynthesis,v=y?.getVoices().find(v=>v.lang.startsWith(LANGS[LI]));if(!v||S.mute||S.q.dnd)return;const u=new SpeechSynthesisUtterance(t);u.voice=v;y.speak(u)}
+const ring=calling;calling=function(num){ring(num);if(S.q.air)return;const name=S.contacts.find(c=>c[1]==num)?.[0]||num,mark=$('#d');setTimeout(()=>{if(!mark?.isConnected)return;timers.forEach(clearInterval);timers=[];page('📞 '+esc(name),note+`<div id="d">۰</div><div id="tx"></div><input id="say" placeholder="حرفتان را بنویسید"><button class="p" id="tell">بگو</button><button style="background:#c43c3c;color:#fff" onclick="back()">قطع تماس</button>`);const tx=$('#tx'),h=[];let s=0;timers.push(setInterval(()=>$('#d').textContent=fa(++s)+' ثانیه',1000));const add=(me,t)=>{h.push([me,t]);const d=document.createElement('div');d.className='c';d.textContent=(me?'شما: ':name+': ')+t;tx.append(d);V.scrollTop=1e6};const reply=async()=>{const t=await ai(name,h,'تماس تلفنی');if(tx.isConnected){add(0,t);speak(t)}};add(1,'(تماس گرفتم)');reply();const tell=()=>{const v=$('#say').value.trim();if(v){$('#say').value='';add(1,v);reply()}};$('#tell').onclick=tell;$('#say').onkeydown=e=>e.key=='Enter'&&tell()},2000)};
+/* سه تقویم */
+const cals=[['persian','خورشیدی'],['gregory','میلادی'],['islamic-umalqura','قمری']];
+function cal3(type='persian',off=0){const dayOf=d=>+new Intl.DateTimeFormat('en-US-u-ca-'+type,{day:'numeric'}).formatToParts(d).find(x=>x.type=='day').value,shift=(d,n)=>{d=new Date(d);d.setDate(d.getDate()+n);return d},first=d=>shift(d,1-dayOf(d)),now=new Date();now.setHours(12,0,0,0);let start=first(now);for(let i=0;i<Math.abs(off);i++)start=first(shift(start,off>0?32:-1));let h=Array.from({length:7},(_,i)=>new Date(2026,0,3+i).toLocaleDateString(LOC,{weekday:'narrow'})).map(x=>`<b>${x}</b>`).join('')+'<span></span>'.repeat((start.getDay()+1)%7),d=start;do{h+=`<span class="${d.toDateString()==now.toDateString()?'c p':''}" style="padding:6px 0">${fa(dayOf(d))}</span>`;d=shift(d,1)}while(dayOf(d)!=1);const f=(c,o,x)=>new Intl.DateTimeFormat(LOC+'-u-ca-'+c,o).format(x);page('تقویم',`<div class="g3">${cals.map(c=>`<button class="${c[0]==type?'p':''}" data-c="${c[0]}">${c[1]}</button>`).join('')}</div><div class="row"><button data-m="-1">قبلی</button><b>${f(type,{month:'long',year:'numeric'},start)}</b><button data-m="1">بعدی</button></div><div class="c g7">${h}</div><div class="c">امروز:${cals.map(c=>`<br>${f(c[0],{day:'numeric',month:'long',year:'numeric'},now)}`).join('')}</div>${type.startsWith('islamic')?'<small>تاریخ قمری محاسباتی است و ممکن است با تقویم رسمی ایران یک روز فرق کند.</small>':''}`);V.onclick=e=>{const{c,m}=e.target.dataset;if(c)cal3(c);if(m)cal3(type,off+ +m)}}
+apps.find(a=>a[1]=='تقویم')[2]=()=>cal3();
+
+/* حالت دسکتاپ (دکس) */
+const desk=document.createElement('div'),task=document.createElement('div');desk.id='desk';task.id='task';$('#os').insertBefore(desk,$('#nav'));$('#os').insertBefore(task,$('#nav'));V.classList.add('vw');
+let dex=false,wins=[],act=null,z=1;
+function freeze(){if(!act)return;act.stack=stack;const c=V.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));show(()=>{});V.remove();act.el.append(c);act=null}
+function bar_(){task.innerHTML='<button class="p" data-x="exit">📱 خروج از دکس</button>'+wins.map((w,i)=>`<button class="${w==act?'p':''}" data-w="${i}">${w.name}</button>`).join('')}
+function focus_(w){w.el.style.zIndex=++z;if(w==act)return;freeze();w.el.querySelector('.vw').remove();w.el.append(V);act=w;stack=w.stack;const f=stack.at(-1);f&&show(f);bar_()}
+function shut(w){if(w==act){show(()=>{});V.remove();act=null;stack=[]}w.el.remove();wins=wins.filter(x=>x!=w);desktop();bar_()}
+function openWin(name,fn){freeze();const el=document.createElement('div');el.className='win';el.style.cssText=`left:${90+wins.length%5*24}px;top:${10+wins.length%5*28}px;z-index:${++z}`;if(innerWidth<600)el.style.left=10+wins.length%5*8+'px';el.innerHTML=`<header><b>${name}</b><span><button data-a="max" aria-label="بزرگ">▢</button> <button data-a="x" aria-label="بستن">✕</button></span></header>`;const w={name,el,stack:[]};wins.push(w);desk.append(el);el.append(V);act=w;stack=w.stack;go0(fn);bar_();const h=el.querySelector('header');let p;el.addEventListener('pointerdown',e=>{if(!e.target.closest('header button'))focus_(w)},true);h.onpointerdown=e=>{if(e.target.closest('button'))return;p=[e.clientX-el.offsetLeft,e.clientY-el.offsetTop];h.setPointerCapture(e.pointerId)};h.onpointermove=e=>{if(!p)return;el.style.left=Math.max(-100,Math.min(desk.clientWidth-60,e.clientX-p[0]))+'px';el.style.top=Math.max(0,Math.min(desk.clientHeight-40,e.clientY-p[1]))+'px'};h.onpointerup=()=>p=null;h.onclick=e=>{const a=e.target.dataset.a;if(a=='x')shut(w);if(a=='max')el.classList.toggle('max')}}
+function desktop(){desk.style.background=typeof S.wall=='string'?`url(${S.wall}) center/cover`:walls[S.wall];$('#icons')?.remove();const d=document.createElement('div');d.id='icons';apps.forEach(a=>{if(a[1]=='دکس')return;const b=document.createElement('button');b.className='app';b.innerHTML=`<i>${a[0]}</i>${a[1]}`;b.onclick=()=>openWin(a[1],a[2]);d.append(b)});desk.prepend(d)}
+const go0=go;go=fn=>{if(dex&&!act)return openWin('پنجره',fn);go0(fn)};
+const home0=home;home=()=>{if(!dex)return home0();act?shut(act):desktop()};
+const back0=back;back=()=>{if(dex&&stack.length<2)return home();back0()};
+function dexOn(){dex=true;document.body.classList.add('dex');stack=[];show(()=>{});V.remove();desktop();bar_()}
+function dexOff(){wins.forEach(w=>w.el.remove());wins=[];act=null;dex=false;document.body.classList.remove('dex');$('#os').insertBefore(V,desk);home0()}
+task.onclick=e=>{const{x,w}=e.target.dataset;if(x)dexOff();else if(w)focus_(wins[w])};
+const lock0=lock;lock=()=>{if(dex)dexOff();lock0()};
+apps.push(['🖥️','دکس',dexOn]);
+const goApp=go;go=fn=>fn==dexOn?dexOn():goApp(fn);
+
+/* زبان */
+const prefs0=apps.find(a=>a[1]=='تنظیمات')[2];apps.find(a=>a[1]=='تنظیمات')[2]=function langPrefs(){prefs0();const d=document.createElement('label');d.className='c';d.innerHTML='🌐 <span>زبان</span> <select style="width:100%;padding:10px;font:inherit;color:#000">'+LANGS.map((l,i)=>`<option value="${l}" ${i==LI?'selected':''}>${NAMES[i]}</option>`).join('')+'</select>';V.append(d);d.querySelector('select').onchange=e=>{S.lang=e.target.value;save();location.reload()}};
+DICT['زبان']='زبان|Language|اللغة|Langue|Idioma|Idioma|言語|Язык|语言|언어|بولی'.split('|');
+
+/* بوت */
+show(()=>{V.innerHTML='<div class="term" dir="ltr" id="boot"></div>'});
+['FiroozehOS 2.0 (Linux-style)','[ OK ] Mounted /home','[ OK ] Started sound service','[ OK ] Started Dynamic Island','[ OK ] Reached graphical target'].forEach((l,i)=>setTimeout(()=>$('#boot')&&($('#boot').textContent+=l+'\n'),i*350));
+setTimeout(lock,2200);
+</script>
+</body>
+</html>
